@@ -1,0 +1,16 @@
+﻿#sati[0-6][7-9][9-..]
+#interakcje[0-2][3-9][10,..]
+
+zona: Green, White, Yellow
+sati: 0,1,3,6,7,8,9,10
+interakcije: 0,2,3,7,10,11
+vreme: Rainy, Stormy, Sunny
+cros: true, false
+rez:30,35,40,45,50,0
+if [vreme] = "Rainy" and [zona] = "Green" and [interakcije] > 10 and [cros] = "true" then [rez] = 45;
+if [vreme] = "Rainy" and [zona] = "Green" and [interakcije] > 10 and [cros] = "false" then [rez] = 40;
+if [vreme] = "Rainy" and [zona] = "White" and [sati] >= 7 and [sati] <= 9 then [rez] = 35;
+if [vreme] = "Rainy" and not([zona] = "Green" and [interakcije] > 10) and not([zona] = "White" and [sati] >= 7 and [sati] <= 9) then [rez] = 30;
+if [vreme] = "Stormy" and [zona] = "Yellow" and [interakcije] >= 3 then [rez] = 50;
+if [vreme] = "Stormy" and ([zona] <> "Yellow" or [interakcije] < 3) then [rez] = 45;
+if [vreme] = "Sunny" then [rez] = 0;
